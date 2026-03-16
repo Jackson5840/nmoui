@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>NeuroMorpho.Org</title>
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="assets/css/jquery.tree-multiselect.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css" />
+        <link rel="icon" type="image/x-icon" href="assets/img/favicon.png" />
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js" crossorigin="anonymous"></script>
+        <!--link(rel='stylesheet', href='https://unpkg.com/leaflet@1.5.1/dist/leaflet.css')-->
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/css/bootstrap-select.min.css" />
+        <!--script(src='https://unpkg.com/leaflet@1.5.1/dist/leaflet.js', crossorigin='', integrity="sha512-GffPMF3RvMeYyc1LWMHtK8EbPv0iNZ8/oTtHPx9/cc2ILxQ+u905qIwdpULaqDkyBKgOaB57QTMg7ztg8Jm2Og==")-->
+        <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js" type="text/javascript"></script>
+        <script src="https://code.highcharts.com/highcharts.src.js" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.js" crossorigin="anonymous"></script>
+        <script data-search-pseudo-elements defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/js/all.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.24.1/feather.min.js" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div class="blog-header py-2">
+            <div class="row flex-nowrap">
+                <div class="col" align="right"><img src="./assets/img/nmo.png" alt="" style="height: auto; max-width: 100%;" /></div>
+                <div class="col-sm">
+                    <div class="row row justify-content-center"><h1 class="text-center" style="font-family: Georgia,Times,Times New Roman,serif; color:#006633; font-size:4vw">NeuroMorpho.Org</h1></div>
+                    <div class="row row justify-content-center"><b class="text-center" id="vheader">Version 8.4.17 - Released: 2022-12-08 - Content: 239264 cells</b></div>
+                </div>
+                <div class="col" align="left"><img src="./assets/img/krasnow.png" alt="" style="height: auto; max-width: 100%;" /></div>
+            </div>
+            <div class="row" style="background-color: black; color:#e9ca39;">
+                <div class="col" align="right">
+                    Total number of downloads:
+                    <div style="display:inline;font-family:digitfont;">32583882</div>
+                </div>
+                <div class="col" align="left">
+                    Total site hits since August 1, 2006:
+                    <div style="display:inline;font-family:digitfont;">7280562</div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar navbar-light navbar-expand-md justify-content-left">
+            <button class="navbar-toggler mr-2" type="button" data-toggle="collapse" data-target="#collapsingNavbar"><span class="navbar-toggler-icon"></span></button>
+            <div class="navbar-collapse collapse justify-content-left order-2" id="collapsingNavbar">
+                <ul class="navbar-nav mx-auto text-left">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:black;">HOME</a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="index.html">Homepage</a><a class="dropdown-item" href="about.html">About</a><a class="dropdown-item" href="whats-new.html">What's New</a><a class="dropdown-item" href="terms-of-use.html">Terms Of Use</a><a class="dropdown-item" href="statistics.html">Detailed Statistics</a><a class="dropdown-item" href="acknowledgements.html">Acknowledgements</a></div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:black;">BROWSE</a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="byspecies.html">By animal species</a><a class="dropdown-item" href="byregion.html">By brain region</a><a class="dropdown-item" href="bycelltypes.html">By cell types</a><a class="dropdown-item" href="bylab.html">By archive</a><a class="dropdown-item" href="byrandom.html">Random cells</a><a class="dropdown-item" href="neuronatlas">Neuron Atlas</a><a class="dropdown-item" href="downloadcart.html">Download Cart</a></div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:black;">SEARCH</a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="metadata.html">Metadata</a><a class="dropdown-item" href="https://neuromorpho.org/beta/MorphometrySearch.jsp">Morphometry</a><a class="dropdown-item" href="keywords.html">Keywords</a><a class="dropdown-item" href="https://neuromorpho.org/beta/OntoSearch.jsp">Onto Search</a><a class="dropdown-item" href="https://neuromorpho.org/beta/api.jsp">API</a><a class="dropdown-item" href="https://neuromorpho.org/summaryreporting/">Summary reporting</a></div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color:black;">LITERATURE COVERAGE</a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="https://neuromorpho.org/beta/LS.jsp">Literature Search</a><a class="dropdown-item" href="https://neuromorpho.org/beta/LS_availability.jsp">Data availability</a><a class="dropdown-item" href="https://neuromorpho.org/beta/CFD.jsp">Call for data</a><a class="dropdown-item" href="https://neuromorpho.org/beta/LS_usage.jsp">Data usage</a></div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="terms-of-use.html" id="navbarDropdownMenuLink" role="button" style="color:black;">TERMS OF USE</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" style="color:black;">HELP</a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="https://neuromorpho.org/beta/main_help.jsp">Quickstart</a><a class="dropdown-item" href="frequentlyaskedquestions.html">FAQs</a><a class="dropdown-item" href="toolsandlinks.html">Tools & Links</a><a class="dropdown-item" href="knownissues.html">Known Issues</a><a class="dropdown-item" href="contactus.html">Contact Us</a></div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="https://neuromorpho.org/beta/DownloadNeuronRelatedFiles.jsp" id="navbarDropdownMenuLink" role="button" style="color:black;">DOWNLOAD CART</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="album py-5 bg-light">
+            <div class="container">
+                <p style="text-align:center;font-weight:bold;">Search the database by Morphometry</p>
+                <div class="row">
+                    <p align="justify">Searching for neurons by morphological measurements can be done on all neuronal trees combined (whole neuron) or it can be done on specific tree type(s). For example, morphometrics from apical and axonal trees can be examined while those from basal trees are disregarded.<C> To select the tree types you wish to include in your search criteria, click on one of the options below. The default selection is whole neuron.</C></p>
+                </div>
+                <div class="row">
+                    <div class="table" style="margin:auto;width:auto;">
+                        <table>
+                            <tr>
+                                <th style="text-align:center;">Search specificity</th>
+                                <th style="text-align:center;">Search Criteria</th>
+                                <th>Operator</th>
+                                <th style="text-align:center;">Values</th>
+                                <th>Show Samples</th>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificityOne" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option
+                                            ><option>Apical Only</option
+                                            ><option>Apical and Axon</option
+                                            ><option>Apical and Basal</option
+                                            ><option>Axon only</option
+                                            ><option>(Basal) dendrite only</option
+                                            ><option>Basal and Axon</option
+                                            ><option>Unspecified Neurites</option
+                                            ><option>Processes/Glia Cells</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteriaOne" data-dropup-auto="false" title="NeuronID" data-width="100%"
+                                            ><option>NeuronID</option
+                                            ><option>Some Surface</option
+                                            ><option>Number of Stems</option
+                                            ><option>Number of Bifurcations</option
+                                            ><option>Number of Branches</option
+                                            ><option>Width</option
+                                            ><option>Height</option
+                                            ><option>Depth</option
+                                            ><option>Length</option
+                                            ><option>Surface</option
+                                            ><option>Volume</option
+                                            ><option>EucDistance</option
+                                            ><option>Path Distance</option
+                                            ><option>Branch Order</option
+                                            ><option>Contraction</option
+                                            ><option>Fragmentation</option
+                                            ><option>Partition Asymmetry </option
+                                            ><option>Rall's Ratio</option
+                                            ><option>Bifurcation angle local</option
+                                            ><option>Bifurcation angle remote</option
+                                            ><option>Fractal Dimension</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperatorOne" data-dropup-auto="false" title="=" data-width="100%"
+                                            ><option>=</option
+                                            ><option>Not Equal(!=)</option
+                                            ><option><</option
+                                            ><option>></option
+                                            ><option><=</option
+                                            ><option>>=</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesOne" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalOneCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalOneCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalOneCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>25455</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificity" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option
+                                            ><option>Apical Only</option
+                                            ><option>Apical and Axon</option
+                                            ><option>Apical and Basal</option
+                                            ><option>Axon only</option
+                                            ><option>(Basal) dendrite only</option
+                                            ><option>Basal and Axon</option
+                                            ><option>Unspecified Neurites</option
+                                            ><option>Processes/Glia Cells</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteria" data-dropup-auto="false" title="NeuronID" data-width="100%"
+                                            ><option>NeuronID</option
+                                            ><option>Some Surface</option
+                                            ><option>Number of Stems</option
+                                            ><option>Number of Bifurcations</option
+                                            ><option>Number of Branches</option
+                                            ><option>Width</option
+                                            ><option>Height</option
+                                            ><option>Depth</option
+                                            ><option>Length</option
+                                            ><option>Surface</option
+                                            ><option>Volume</option
+                                            ><option>EucDistance</option
+                                            ><option>Path Distance</option
+                                            ><option>Branch Order</option
+                                            ><option>Contraction</option
+                                            ><option>Fragmentation</option
+                                            ><option>Partition Asymmetry </option
+                                            ><option>Rall's Ratio</option
+                                            ><option>Bifurcation angle local</option
+                                            ><option>Bifurcation angle remote</option
+                                            ><option>Fractal Dimension</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperator" data-dropup-auto="false" title="=" data-width="100%"
+                                            ><option>=</option
+                                            ><option>Not Equal(!=)</option
+                                            ><option><</option
+                                            ><option>></option
+                                            ><option><=</option
+                                            ><option>>=</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesTwo" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalTwoCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalTwoCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalTwoCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>25455</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificity" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option
+                                            ><option>Apical Only</option
+                                            ><option>Apical and Axon</option
+                                            ><option>Apical and Basal</option
+                                            ><option>Axon only</option
+                                            ><option>(Basal) dendrite only</option
+                                            ><option>Basal and Axon</option
+                                            ><option>Unspecified Neurites</option
+                                            ><option>Processes/Glia Cells</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteria" data-dropup-auto="false" title="NeuronID" data-width="100%"
+                                            ><option>NeuronID</option
+                                            ><option>Some Surface</option
+                                            ><option>Number of Stems</option
+                                            ><option>Number of Bifurcations</option
+                                            ><option>Number of Branches</option
+                                            ><option>Width</option
+                                            ><option>Height</option
+                                            ><option>Depth</option
+                                            ><option>Length</option
+                                            ><option>Surface</option
+                                            ><option>Volume</option
+                                            ><option>EucDistance</option
+                                            ><option>Path Distance</option
+                                            ><option>Branch Order</option
+                                            ><option>Contraction</option
+                                            ><option>Fragmentation</option
+                                            ><option>Partition Asymmetry </option
+                                            ><option>Rall's Ratio</option
+                                            ><option>Bifurcation angle local</option
+                                            ><option>Bifurcation angle remote</option
+                                            ><option>Fractal Dimension</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperator" data-dropup-auto="false" title="=" data-width="100%"
+                                            ><option>=</option
+                                            ><option>Not Equal(!=)</option
+                                            ><option><</option
+                                            ><option>></option
+                                            ><option><=</option
+                                            ><option>>=</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesThree" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalThreeCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalThreeCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalThreeCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>25455</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificity" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option
+                                            ><option>Apical Only</option
+                                            ><option>Apical and Axon</option
+                                            ><option>Apical and Basal</option
+                                            ><option>Axon only</option
+                                            ><option>(Basal) dendrite only</option
+                                            ><option>Basal and Axon</option
+                                            ><option>Unspecified Neurites</option
+                                            ><option>Processes/Glia Cells</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteria" data-dropup-auto="false" title="NeuronID" data-width="100%"
+                                            ><option>NeuronID</option
+                                            ><option>Some Surface</option
+                                            ><option>Number of Stems</option
+                                            ><option>Number of Bifurcations</option
+                                            ><option>Number of Branches</option
+                                            ><option>Width</option
+                                            ><option>Height</option
+                                            ><option>Depth</option
+                                            ><option>Length</option
+                                            ><option>Surface</option
+                                            ><option>Volume</option
+                                            ><option>EucDistance</option
+                                            ><option>Path Distance</option
+                                            ><option>Branch Order</option
+                                            ><option>Contraction</option
+                                            ><option>Fragmentation</option
+                                            ><option>Partition Asymmetry </option
+                                            ><option>Rall's Ratio</option
+                                            ><option>Bifurcation angle local</option
+                                            ><option>Bifurcation angle remote</option
+                                            ><option>Fractal Dimension</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperator" data-dropup-auto="false" title="=" data-width="100%"
+                                            ><option>=</option
+                                            ><option>Not Equal(!=)</option
+                                            ><option><</option
+                                            ><option>></option
+                                            ><option><=</option
+                                            ><option>>=</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesFour" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalFourCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalFourCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalFourCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>25455</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificity" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option
+                                            ><option>Apical Only</option
+                                            ><option>Apical and Axon</option
+                                            ><option>Apical and Basal</option
+                                            ><option>Axon only</option
+                                            ><option>(Basal) dendrite only</option
+                                            ><option>Basal and Axon</option
+                                            ><option>Unspecified Neurites</option
+                                            ><option>Processes/Glia Cells</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteria" data-dropup-auto="false" title="NeuronID" data-width="100%"
+                                            ><option>NeuronID</option
+                                            ><option>Some Surface</option
+                                            ><option>Number of Stems</option
+                                            ><option>Number of Bifurcations</option
+                                            ><option>Number of Branches</option
+                                            ><option>Width</option
+                                            ><option>Height</option
+                                            ><option>Depth</option
+                                            ><option>Length</option
+                                            ><option>Surface</option
+                                            ><option>Volume</option
+                                            ><option>EucDistance</option
+                                            ><option>Path Distance</option
+                                            ><option>Branch Order</option
+                                            ><option>Contraction</option
+                                            ><option>Fragmentation</option
+                                            ><option>Partition Asymmetry </option
+                                            ><option>Rall's Ratio</option
+                                            ><option>Bifurcation angle local</option
+                                            ><option>Bifurcation angle remote</option
+                                            ><option>Fractal Dimension</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperator" data-dropup-auto="false" title="=" data-width="100%"
+                                            ><option>=</option
+                                            ><option>Not Equal(!=)</option
+                                            ><option><</option
+                                            ><option>></option
+                                            ><option><=</option
+                                            ><option>>=</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesFive" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalFiveCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalFiveCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalFiveCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>25455</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>50980</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <select class="selectpicker" id="selectspecificity" data-dropup-auto="false" title="Whole Neuron" data-width="100%"
+                                            ><option>Whole Neuron</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectcriteria" data-dropup-auto="false" title="Neuron Name" data-width="100%"
+                                            ><option>Neuron Name</option></select
+                                        >
+                                    </td>
+                                    <td>
+                                        <select class="selectpicker" id="selectoperator" data-dropup-auto="false" title="Contains" data-width="100%"
+                                            ><option>Contains</option
+                                            ><option>Starts With</option></select
+                                        >
+                                    </td>
+                                    <td><input class="form-control" type="text" id="inputValuesSix" placeholder="" /></td>
+                                    <td>
+                                        <div style="text-align:center;">
+                                            <button type="button" data-toggle="modal" data-target="#modalSixCenter"><img class="img-fluid" src="assets/img/other/mrald_sample.jpg" style="height:30px;" /></button>
+                                        </div>
+                                        <div class="modal fade" id="modalSixCenter" tabindex="-1" role="dialog" aria-labelledby="modalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h6 class="modal-title" id="modalSixCenterTitle" style="text-align:center;">Sample Values</h6>
+                                                        <button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">x</span></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <table>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Min Value</td>
+                                                                    <td>0-2</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>1st Quartile</td>
+                                                                    <td>7A-14-traced-9</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Median</td>
+                                                                    <td>Fr-LY-Pyr-OM44-1-Slice-1</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>3rd Quartile</td>
+                                                                    <td>npf-F-300006</td>
+                                                                    <td>Set Value</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Max Value</td>
+                                                                    <td>102534</td>
+                                                                    <td>ZS_172_E12</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <br /><br />
+                <div class="row">
+                    <div class="container" style="text-align:center;">
+                        <a class="btn btn-sm btn-outline-secondary" style="margin-bottom:1rem;">Hits from current criteria</a><br />
+                        <h3>1860</h3>
+                        <p>Your search results can be arranged by:</p>
+                        <a class="btn btn-sm btn-outline-secondary" style="margin-right:0.4rem;" href="byspeciesmetadata.html">By Animal Species</a><a class="btn btn-sm btn-outline-secondary" style="margin-right:0.4rem;" href="byregionmetadata.html">By Brain Region</a><a class="btn btn-sm btn-outline-secondary" style="margin-right:0.4rem;" href="bycelltypesmetadata.html">By Cell Type</a><a class="btn btn-sm btn-outline-secondary" style="margin-right:0.4rem;" href="bylabmetadata.html">By Archive</a><br /><br />
+                        <p>Or</p>
+                        <a class="btn btn-sm btn-outline-secondary" href="neurons.html">Show Summary</a><br /><br /><a class="btn btn-sm btn-outline-secondary" id="resetMetadata">Reset Selection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <s></s>
+    <footer class="footer">
+        <div class="text-center p-3" style="background:#d5d8b1"><Copyright>&copy; Copyright 2006-2026 George Mason University All Rights Reserved.</Copyright></div>
+    </footer>
+    <div class="fab-container">
+        <div class="button iconbutton">
+            <a href="https://neuromorpho.org/"><i>Exit Beta</i></a>
+        </div>
+    </div>
+    <style>
+        .fab-container {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            cursor: pointer;
+        }
+        .iconbutton {
+            width: 70px;
+            height: 70px;
+            border-radius: 100%;
+            background: #ff4f79;
+            box-shadow: 10px 10px 5px #aaaaaa;
+        }
+        .button {
+            width: 80px;
+            height: 80px;
+            background: #0000ff;
+        }
+        .iconbutton i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: white;
+        }
+    </style>
+</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<!--script(src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.5/dist/umd/popper.min.js", integrity="sha384-Xe+8cL9oJa6tN/veChSP7q+mnSPaj5Bcu9mPX5F5xIGE0DVittaqT5lorf0EI7Vk", crossorigin="anonymous")--><!--script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.min.js", integrity="sha384-ODmDIVzN+pFdexxHEHFBQH3/9/vQ9uori45z4JjnFsRydbmQbmL5t1tQ0culUzyK", crossorigin="anonymous")-->
+<script src="js/scripts.js"></script>
+<script src="js/morphometry.js"></script>
